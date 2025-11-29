@@ -161,13 +161,21 @@
                 {{-- ====================== END TUGAS ====================== --}}
 
 
-                <li class="nav-header">UJIAN UTS</li>
+                <li class="nav-header">QUIZ UTS</li>
                 <li class="nav-item">
-                    <a href="./docs/introduction.html" class="nav-link">
-                        <i class="nav-icon bi bi-download"></i>
-                        <p>Installation</p>
+                    <a href="{{ route('buku.index') }}" class="nav-link">
+                        <i class="nav-icon bi bi-book"></i>
+                        <p>BUKU</p>
                     </a>
                 </li>
+                <li class="nav-header">UJIAN UTS</li>
+                <li class="nav-item">
+                    <a href="{{route('pelanggan.index')}}" class="nav-link">
+                        <i class="nav-icon bi bi-download"></i>
+                        <p>Pelanggan (PLN)</p>
+                    </a>
+                </li>
+
                 <li class="nav-header">UJIAN UAS</li>
                 <li class="nav-item">
                     <a href="./docs/layout.html" class="nav-link">
