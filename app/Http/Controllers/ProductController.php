@@ -12,7 +12,8 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
+        $datas = Product::paginate(10);
+        return view('pages.product.index',compact('datas'));
     }
 
     /**
@@ -20,7 +21,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+        return view('pages.product.create');
     }
 
     /**
@@ -28,7 +29,15 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validate = $request->validate([
+            'nama_produk'=>'required|min:3',
+            'harga'=>'required|numeric',
+            'stok'=>'required|numeric',
+        ]);
+
+        Product::create($validate);
+
+        return redirect()->route('product.index')->with('success','Data Produk Berhasil Ditambahkan');
     }
 
     /**
@@ -44,7 +53,7 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        //
+        return view('pages.product.edit',compact('product'));
     }
 
     /**
@@ -52,7 +61,15 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        //
+        $validate = $request->validate([
+            'nama_produk'=>'required|min:3',
+            'harga'=>'required|numeric',
+            'stok'=>'required|numeric',
+        ]);
+
+        $product->update($validate);
+
+        return redirect()->route('product.index')->with('success','Data Produk Berhasil Diupdate');
     }
 
     /**
@@ -60,6 +77,8 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        $product->delete();
+
+        return back()->with('success','Data Product Berhasil Dihapus');
     }
 }

@@ -9,4 +9,12 @@ class Product extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductFactory> */
     use HasFactory;
+
+
+    protected $guarded = [];
+
+    public function penjualans(){
+        return $this->hasMany(Product::class,'id_product');
+    }
+
 }
