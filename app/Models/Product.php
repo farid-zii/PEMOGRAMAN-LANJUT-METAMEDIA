@@ -16,5 +16,8 @@ class Product extends Model
     public function penjualans(){
         return $this->hasMany(Product::class,'id_product');
     }
+    public function pembelians(){
+        return $this->hasMany(Pembelian::class,'id_product');
+    }
 
 }

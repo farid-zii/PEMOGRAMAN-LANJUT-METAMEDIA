@@ -5,6 +5,7 @@ use App\Http\Controllers\BukuController;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SantriController;
@@ -16,6 +17,7 @@ Route::get('/', function () {
 
 Route::resource('product', ProductController::class);
 Route::resource('penjualan', PenjualanController::class);
+Route::resource('pembelian', PembelianController::class);
 Route::resource('dosen', DosenController::class);
 Route::resource('buku', BukuController::class);
 Route::resource('santri', SantriController::class);

@@ -111,7 +111,7 @@ class PenjualanController extends Controller
         $penjualan->update($validate);
 
 
-        return redirect()->route('penjualan.index')->with('success','success Data Penjualan Berhasil Ditambahkan');
+        return redirect()->route('penjualan.index')->with('success','success Data Penjualan Berhasil Diupdate');
     }
 
     /**
