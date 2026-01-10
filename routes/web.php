@@ -3,6 +3,8 @@
 use App\Http\Controllers\BiodataController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\DosenController;
+use App\Http\Controllers\LapPembelianController;
+use App\Http\Controllers\LapPenjualanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembelianController;
@@ -24,6 +26,13 @@ Route::resource('santri', SantriController::class);
 Route::resource('mahasiswa', MahasiswaController::class);
 Route::resource('biodata', BiodataController::class);
 
+
+//LAPORAN PENJUALAN
+Route::get('laporan_penjualan', [LapPenjualanController::class, 'index'])->name('laporan_penjualan.index');
+Route::get('laporan_penjualan/cetak_pdf', [LapPenjualanController::class, 'cetakPdf'])->name('laporan_penjualan.cetak_pdf');
+//LAPORAN PEMBELIAN
+Route::get('laporan_pembelian', [LapPembelianController::class, 'index'])->name('laporan_pembelian.index');
+Route::get('laporan_pembelian/cetak_pdf', [LapPembelianController::class, 'cetakPdf'])->name('laporan_pembelian.cetak_pdf');
 
 // UTS
 Route::resource('pelanggan', PelangganController::class);
