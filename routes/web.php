@@ -3,6 +3,7 @@
 use App\Http\Controllers\BiodataController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\DosenController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LapPembelianController;
 use App\Http\Controllers\LapPenjualanController;
 use App\Http\Controllers\MahasiswaController;
@@ -28,6 +29,7 @@ Route::resource('biodata', BiodataController::class);
 
 
 //LAPORAN PENJUALAN
+Route::resource('laporan/grafik_bulanan', LaporanController::class);
 Route::get('laporan_penjualan', [LapPenjualanController::class, 'index'])->name('laporan_penjualan.index');
 Route::get('laporan_penjualan/cetak_pdf', [LapPenjualanController::class, 'cetakPdf'])->name('laporan_penjualan.cetak_pdf');
 //LAPORAN PEMBELIAN
